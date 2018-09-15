@@ -80,14 +80,40 @@ Por lo tanto, de forma ideal cada frame debe ser capturado cada 0.4 mm lo cual e
 
 ## **Obtención pixel cuadrado**
 
-Con la configuración actual, el pixel de la imagen final tiene una resolución de (0.0625 x 0.4) por lo que la imagen lucirá distorsionada. Cada imagen del cubo HS será de 1392 x 450, es mucho mas ancha que alta. Para obtener una imagen cuadrada se puede manipular un parámetro de la cámara llamado binning.  
+Con la configuración actual, el pixel de la imagen final tiene una resolución de (0.0625 x 0.4) por lo que la imagen lucirá distorsionada. Cada imagen del cubo HS será de 1392 x 450, es mucho mas ancha que alta. Para obtener una imagen cuadrada se puede manipular un parámetro de la cámara llamado **binning**.  
 
+El binning se define en los dos dimensiones de la cámara, por lo que se tiene **binX** y **binY**. El binning es un número que define la cantidad de filas o columnas del sensor de la cámara que se deben agrupar para formar un solo pixel. Por ejemplo si se define binX=2 y binY=4, y se tiene un sensor de 1392x1040, se tendrá una imagen de 196x260 pixeles, es decir que para formar un pixel se suma la información de 2 filas y 4 columnas.
 
-En el caso de que se Para calcular la velocidad a la cual el slider debe moverse en esta sesión de captura se toma en cuenta los siguientes parámetros:
+Dado:
 
+*Wi* / *Li* = 0.4 / 0.0625 = 6.4 == 7
 
+Se nota que *Wi* es 7 veces mas grande que *Li*. Por lo que el binX podría ser 7. De esa forma se tienen 1392/7 = 198 columnas, y *Rx_bin* = *Li* / 198 =  87.1/198 = 0.43 que es aproximadamente igual a *Ry*. El binY debe ser igual a 2 debido a la resolución espectral del espectrógrafo. /*Hay que explicar mejor esto, no recuerdo bien de donde salió binY=2*/
 
+De esta forma se obtiene una imagen más cuadrada, pero se pierde mucha información. En todo caso, se puede escanear con binX = binY = 1, y para visualizar mejor la imagen se puede aplicar una reducción de columnas.
 
+## *Número de frames y tiempo de captura*
 
+Con la configuración actual se requiere capturar 450 frames, para capturar 180 mm de recorrido.
+Para el modo **continuo** de escaneo, es relevante obtener el FPS de la cámara y la velocidad del slider.
 
+El FPS, depende del tiempo de exposición de la cámara y de las características del computador, es mejor obtener este parámetro experimentalmente. Se necesita un programa que tome *N* imágenes, calcular el tiempo de ejecución del programa en segundos. Y con el eso calcular el FPS = N/tiempo. En nuestras pruebas, se obtuvo un FPS de 5 frames/segundos usando un tiempo de exposición de 200 mseg.
 
+Para obtener la velocidad del slider, se debe conocer el tiempo de escaneo total (*ts*). 
+
+*ts* = numFrames/FPS = 450/5 = 90 segundos
+
+Entonces la velocidad del slider (*vs*) debe ser de:
+
+*vs* =  *L*/*ts* = 180/90 =  2 mm/seg.
+
+Para el modo por **pasos** se puede usar una velocidad alta para que el escaneo no se demore mucho y el FPS también debe ser alto. Los desplazamientos deben ser igual a *Wi* 0.4 mm. El modo por pasos es más lento porque el slider está pausando y esperando a que la cámara capture la imagen en cada desplazamiento. El tiempo de captura de cada paso (*tp*) es igual a:
+
+*tp* = *tiempo de captura de un frame* + *tiempo de exposición* + *tiempo de desplazamiento del slider* + *tiempo de comunicación entre procesos* 
+
++ El *tiempo de captura del frame* depende del sistema operativo, del disco duro, de la comunicación GigaE entre la cámara y el computador.
++ El *tiempo de exposición* depende del experimento, de que tanta luz se requiera capturar.
++ El *tiempo de desplazamiento del slider*, depende de la velocidad del slider.
++ El *tiempo de comunicación entre procesos*, depende del sistema operativo. Básicamente se tiene un proceso que controla el slider y otro la cámara y ambos se comunican entre sí. 
+
+[Siguiente>](#)
