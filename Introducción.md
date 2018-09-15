@@ -2,4 +2,4 @@ En este documento se describen los componentes del proyecto "Non-destructive ima
 
 Se explica también el software desarrollado para cada componente, el pipeline de procesamiento de los datos, además se incluyen documentos útiles como checklists.
 
-[Siguiente>](/wiki/A2M2)
+[Siguiente>](https://github.com/obayona/RIP/wiki/A2M2)
