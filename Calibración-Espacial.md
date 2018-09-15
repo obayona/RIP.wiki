@@ -58,11 +58,11 @@ El slider se moverá a largo de la hoja mientras la cámara captura imágenes co
 
 Dados los parámetros calculados anteriormente, la resolución espacial por pixel se la calcula de la siguiente forma:
 
-*Rx* = *Li*/anchoImagen = 87.1/1392 = 0.0625 mm
+*Rx* = *Li* / anchoImagen = 87.1/1392 = 0.0625 mm
 
 Este valor indica que el ancho de un pixel en la imagen formada corresponde a una sección espacial de 0.0625 mm. Por otro lado, el alto de un pixel en la imagen depende del número de frames que capture la cámara mientras el slider se desplaza una distancia **L**.
 
-*Ry* = *L*/numeroImagenes
+*Ry* = *L* / numeroImagenes
 
 Con el fin de obtener un píxel cuadrado:
 
@@ -70,12 +70,17 @@ Con el fin de obtener un píxel cuadrado:
 
 Calculamos el número de frames requeridos considerando el largo de la hoja de 180 mm (*L*).
 
-numeroImagenes = *L* / *Wi* = 180/0.4 =  450
+numeroImagenes = *L* / *Wi* = 180 / 0.4 =  450
 
 Entonces:
 
 *Ry* = *Wi* = 0.4 mm 
 
+Por lo tanto, de forma ideal cada frame debe ser capturado cada 0.4 mm lo cual es mayor que el *Ws* = 0.05 mm. Lo que significa que la información entre frame no se mezcla. Si se avanza una distancia menor que *Ws*, se mezclará información.  
+
+## **Obtención pixel cuadrado**
+
+Con la configuración actual, el pixel de la imagen final tiene una resolución de (0.0625 x 0.4) por lo que la imagen lucirá distorsionada. Cada imagen del cubo HS será de 1392 x 450, es mucho mas ancha que alta. Para obtener una imagen cuadrada se puede manipular un parámetro de la cámara llamado binning.  
 
 
 En el caso de que se Para calcular la velocidad a la cual el slider debe moverse en esta sesión de captura se toma en cuenta los siguientes parámetros:
