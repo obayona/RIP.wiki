@@ -24,7 +24,7 @@ La cámara incluye los siguientes accesorios:
 
 Para que la cámara funcione: 
 + Instalar la tarjeta de adquisición Gigabit-Ethernet en la computadora. La instalación es sencilla, la tarjeta tiene un conector PSI-Express que debe ser conectado al motherboard. 
-+ Instalar el software **ThorCam** (incluido en el CD) y el **driver** de la tarjeta (incluido en el CD). En el capítulo 4 del [manual de usuario](https://github.com/obayona/RIP/blob/master/documents/cameraThor/1500M-GE-Manual.pdf) de la cámara Thor, se detalla este procedimiento.
++ Instalar el software **ThorCam** (incluido en el CD) y el **driver** de la tarjeta (incluido en el CD), ambos softwares son compatibles sólo con Windows 7,8,10. En el capítulo 4 del [manual de usuario](https://github.com/obayona/RIP/blob/master/documents/cameraThor/1500M-GE-Manual.pdf) de la cámara Thor, se detalla este procedimiento.
 
 [Siguiente>](https://github.com/obayona/RIP/wiki/Operaci%C3%B3n)
 
