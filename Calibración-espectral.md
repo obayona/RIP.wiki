@@ -17,7 +17,7 @@ Figura 1. a) Imagen Hiperespectral de las fuentes de luz de Hg y Ar. b) Respuest
 
 De la ecuación 1 se puede conocer que el rango espectral que cubre el sistema es: 386.82 nm a 1018.82 nm con una resolución de 4.9 nm.
 
-λ(row) = 0.000022∗row^2 + 0.586019∗row + 386,829 (nm) &nbsp;&nbsp;&nbsp;&nbsp Ec(1) 
+λ(row) = 0.000022∗row^2 + 0.586019∗row + 386,829 (nm) &nbsp;&nbsp;&nbsp;&nbsp; Ec(1) 
 
 Donde, row representa una posición el eje espectral.
 
