@@ -62,6 +62,6 @@ El botón **Vertical Line Profile** permite colocar una línea vertical sobre la
 [thorCam4]: https://github.com/obayona/RIP/blob/master/documents/imgs/thorCam4.png "Figura 5. ThorCam: perfil horizontal de patrón de líneas verticales"
 Figura 5. ThorCam: perfil horizontal de patrón de líneas verticales
 
-**ThorCam** tiene más herramientas de análisis como histogramas, herramientas para medir distancias en la imagen, etc. Consulte el [manual de ThorCam](https://github.com/obayona/RIP/blob/master/documents/cameraThor/1500M-GE-SoftwareManual.pdf)
+**ThorCam** tiene más herramientas de análisis como histogramas, herramientas para medir distancias en la imagen, etc. Consulte el [manual de ThorCam].(https://github.com/obayona/RIP/blob/master/documents/cameraThor/1500M-GE-SoftwareManual.pdf)
 
 [Siguiente>](#)
