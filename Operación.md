@@ -29,7 +29,7 @@ Figura 3. ThorCam: ventana principal
 
 ### **Visualizar señal de la cámara**
  
-Para visualizar la señal de video de la cámara, click en el botón **Start/Stop Capture** (El primer botón del menú superior, el triángulo). Una vez realizado esto, se puede observar en vivo lo que la cámara está capturando.   
+Para visualizar la señal de video de la cámara, click en el botón **Start/Stop Capture** (El primer botón del menú superior, el triángulo). Una vez realizado esto, se puede observar en vivo lo que la cámara está capturando. Por supuesto, la cámara debe tener montada un lente, de lo contrario no se enfocará nada. Más adelante se explica cómo montar el espectrógrafo en la cámara.   
 
 Para detener el video, click en el botón **Start/Stop Capture**. Cuándo el video está detenido se puede:
 * Guardar la imagen con el botón **Save** (El disquete).
