@@ -9,7 +9,7 @@ Lo primero que se debe realizar para operar a cámara es conectarla.
 [thor_cable]: https://github.com/obayona/RIP/blob/master/documents/imgs/thor_cable.png "Figura 1. Cable de alimentación de la cámara Thor"
 Figura 1. Cable de alimentación de la cámara Thor
 
-Ahora se debe encender la cámara, mediante el switch del cable de alimentación. Una vez encendida la cámara, un led localizado en el conector del cable de datos de la cámara empieza a parpadear.
+Ahora se debe encender la cámara mediante el switch del cable de alimentación. Una vez encendida la cámara, un led localizado en el conector del cable de datos de la cámara empieza a parpadear.
 
 Ahora, se debe abrir **ThorCam**. Lo primero que se mostrará es una ventana, con un menú que muestra todas las cámara que el software encontró. En la Figura 2, se muestra que el software detectó 2 cámaras. En nuestro caso, solo aparecerá una, entonces se debe escoger esa cámara.
 
