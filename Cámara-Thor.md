@@ -12,5 +12,7 @@ Las características principales de la cámara Thor son: es de 12 bits por pixel
 
 En los manuales antes referidos, se explica que la cámara Thor, tiene una interfaz Gigabit-Ethernet para comunicarse con la computadora. Por lo que para usar la cámara se debe: instalar una tarjeta PSI-Express Gigabit-Ethernet en la PC; instalar el **driver** de la tarjeta (incluido en el CD); instalar el software **ThorCam** (incluido en el CD).
 
+
+Continuara ...
   
 
