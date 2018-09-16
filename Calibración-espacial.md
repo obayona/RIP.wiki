@@ -114,4 +114,4 @@ Para el modo por **pasos** se puede usar una velocidad alta para que el escaneo 
 + El *tiempo de desplazamiento del slider*, depende de la velocidad del slider.
 + El *tiempo de comunicación entre procesos*, depende del sistema operativo. Básicamente se tiene un proceso que controla el slider y otro la cámara y ambos se comunican entre sí. 
 
-[Siguiente>]()
+[Siguiente>](https://github.com/obayona/RIP/wiki/Calibraci%C3%B3n-espectral)
