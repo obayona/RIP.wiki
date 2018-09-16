@@ -33,4 +33,4 @@ Las luces nos fueron prestadas por el ICF
 
 Los picos conocidos de las luces fueron encontrados en internet
 
-[Siguiente>](#)
+[Siguiente>](https://github.com/obayona/RIP/wiki/C%C3%A1mara-Thor)
