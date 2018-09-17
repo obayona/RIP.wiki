@@ -94,8 +94,44 @@ memcpy(buffer, (ptr_imagen->m_PixelData).vptr, ptr_imagen->m_Height*size_row*siz
    - ptr_imagen->m_Height*size_row*sizeof(unsigned short), define el tamanio en bytes de la imagen (#filas x #columnas x bytes por pixel). La cámara es de 12 bits por pixel, pero debido a que en C++ no hay un tipo de dato de 12 bits se utilizar unsigned short que tiene 16 bits. El resto de bits contendrá ceros.
 ```
 
+### **Guardado de la imagen**
 
+Para guardar la imagen en el disco duro se puede utilizar la librería libTIFF, con la cuál se puede crear una imagen de formato TIIF, el cuál no tiene compresión como sí lo tienen los formatos PNG, JPG. Es preferible utilizar el formato TIFF para no perder datos. La siguiente función sirve para guardar una imagen utilizando libTIFF.
 
+```C++
+void saveImage(char*name, unsigned short* buffer, int m_Height, int m_Width){
+	int size_row;
+	uint16 bpp = 16; // bits por pixel
+	uint16 spp = 1; // muestras por pixel, es 1 porque la imagen es monocromatica. Si fuera RGB, spp =3
+	int imageOffset = 0;
+	int row = 0;
+	size_row = (m_Width)* spp;
+        // se crea el archivo TIFF en modo escritura
+	TIFF* out = TIFFOpen(name, "w");
 
+	if (out != NULL){
+                // se setean tags en la imagen
+		TIFFSetField(out, TIFFTAG_IMAGEWIDTH, m_Width);
+		TIFFSetField(out, TIFFTAG_IMAGELENGTH, m_Height);
+		TIFFSetField(out, TIFFTAG_BITSPERSAMPLE, bpp);
+		TIFFSetField(out, TIFFTAG_SAMPLESPERPIXEL, spp);
+		TIFFSetField(out, TIFFTAG_PLANARCONFIG, PLANARCONFIG_CONTIG);
+		TIFFSetField(out, TIFFTAG_ROWSPERSTRIP, TIFFDefaultStripSize(out, size_row));
+		TIFFSetField(out, TIFFTAG_PHOTOMETRIC, PHOTOMETRIC_MINISBLACK);
 
+                // se recorren las filas y se agregan al archivo
+		for (row = 0; row <m_Height; row++){
+			if (TIFFWriteScanline(out, buffer + imageOffset, row, 0) < 0)
+				break;
+			imageOffset = row* size_row;
+		}
+		TIFFClose(out);
+
+	}
+} 
+```
+
+Con el SDK se desarrolló un [software](#) para controlar la cámara Thor mediante sockets. Este programa es parte del software de control de **A2M2**.
+
+[Siguiente>](#)
 
