@@ -70,6 +70,30 @@ roi_bin.YBin = 2; // se setea binY = 2
 tsi_cam->SetParameter(TSI_PARAM_ROI_BIN, (void *)&roi_bin)
 
 ```
+### **Empezar la adquisición**
+
+```C++
+// este metodo inicializa la adquisición, pero no de forma bloqueante
+tsi_cam->Start();
+```
+### **Capturar una imagen**
+
+```C++
+//este metodo retornará True cuando la siguiente imagen esté disponible en el buffer
+tsi_cam->WaitForImage();
+// Se obtiene un puntero a la siguiente imagen
+TsiImage* ptr_imagen = tsi_cam->GetPendingImage();
+// se copian los datos de la imagen en un buffer
+int tamImage =  sensor_height*sensor_width*sizeof(unsigned short); // tamanio de la imagen
+unsigned short * buffer = unsigned short*)malloc(tamImage);
+
+int size_row = ptr_imagen->m_Width; // se otiene el tamanio de una fila de la imagen
+memcpy(buffer, (ptr_imagen->m_PixelData).vptr, ptr_imagen->m_Height*size_row*sizeof(unsigned short));
+/* - La funcion mencpy(buffer,src, size) copia los valores que caben dentro de size del arreglo src al arreglo buffer. 
+   - buffer es el arreglo donde se copiarán los datos vptr es un void*, es decir un arreglo donde estan los valores. 
+   - ptr_imagen->m_Height*size_row*sizeof(unsigned short), define el tamanio en bytes de la imagen (#filas x #columnas x bytes por pixel). La cámara es de 12 bits por pixel, pero debido a que en C++ no hay un tipo de dato de 12 bits se utilizar unsigned short que tiene 16 bits. El resto de bits contendrá ceros.
+```
+
 
 
 
