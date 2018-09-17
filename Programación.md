@@ -85,7 +85,7 @@ tsi_cam->WaitForImage();
 TsiImage* ptr_imagen = tsi_cam->GetPendingImage();
 // se copian los datos de la imagen en un buffer
 int tamImage =  sensor_height*sensor_width*sizeof(unsigned short); // tamanio de la imagen
-unsigned short * buffer = unsigned short*)malloc(tamImage);
+unsigned short * buffer = (unsigned short*)malloc(tamImage);
 
 int size_row = ptr_imagen->m_Width; // se otiene el tamanio de una fila de la imagen
 memcpy(buffer, (ptr_imagen->m_PixelData).vptr, ptr_imagen->m_Height*size_row*sizeof(unsigned short));
