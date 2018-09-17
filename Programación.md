@@ -101,7 +101,7 @@ se utiliza unsigned short que tiene 16 bits. El resto de bits contendrá ceros.
 
 ### **Guardado de la imagen**
 
-Para guardar la imagen en el disco duro se puede utilizar la librería libTIFF, con la cuál se puede crear una imagen de formato TIIF, el cuál no tiene compresión como sí lo tienen los formatos PNG, JPG. Es preferible utilizar el formato TIFF para no perder datos. La siguiente función sirve para guardar una imagen utilizando libTIFF.
+Para guardar la imagen en el disco duro se puede utilizar la librería libTIFF, con la cuál se puede crear una imagen de formato TIFF, el cuál no tiene compresión como sí lo tienen los formatos PNG, JPG. Es preferible utilizar el formato TIFF para no perder datos. La siguiente función sirve para guardar una imagen utilizando libTIFF.
 
 ```C++
 void saveImage(char*name, unsigned short* buffer, int m_Height, int m_Width){
