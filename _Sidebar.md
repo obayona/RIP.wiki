@@ -4,4 +4,4 @@
 * [Calibración espectral](https://github.com/obayona/RIP/wiki/Calibraci%C3%B3n-espectral)
 * [Cámara Thor](https://github.com/obayona/RIP/wiki/C%C3%A1mara-Thor)
 	* [Operación](https://github.com/obayona/RIP/wiki/Operaci%C3%B3n)
-	*[Programación](https://github.com/obayona/RIP/wiki/Programaci%C3%B3n)
+	* [Programación](https://github.com/obayona/RIP/wiki/Programaci%C3%B3n)
