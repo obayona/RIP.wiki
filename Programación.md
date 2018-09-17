@@ -3,7 +3,7 @@ Para crear un programa personalizado para la cámara Thor se debe utilizar el SD
 A continuación se detalla como trabajar con el API.
 
 ### **Crear un proyecto**
-Con Visual Studio, crear un proyecto de tipo "Aplicación de consola". Crear un archivo _main.cpp_ donde está ubicado el main(). Utilizando Visual Studio incluir los headers: _TsiSDK.h_, _TsiCamera.h_, _TsiImage.h_. Esto copiará los archivos en el mismo directorio donde se encuentra el archivo _main.cpp_ 
+Con Visual Studio, crear un proyecto de tipo "Aplicación de consola" con el lenguaje C++. Crear un archivo _main.cpp_ donde está ubicado el main(). Utilizando Visual Studio incluir los headers: _TsiSDK.h_, _TsiCamera.h_, _TsiImage.h_. Esto copiará los archivos en el mismo directorio donde se encuentra el archivo _main.cpp_ 
 
 ### **Incluir la librería**
 Para incluir la librería se debe definir la directiva _TSI_ENABLE_LOADER_; incluir los headers;  y definir la directiva  _WIN32_LEAN_AND_MEAN_
