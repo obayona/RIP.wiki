@@ -89,9 +89,12 @@ unsigned short * buffer = (unsigned short*)malloc(tamImage);
 
 int size_row = ptr_imagen->m_Width; // se otiene el tamanio de una fila de la imagen
 memcpy(buffer, (ptr_imagen->m_PixelData).vptr, ptr_imagen->m_Height*size_row*sizeof(unsigned short));
-/* - La funcion mencpy(buffer,src, size) copia los valores que caben dentro de size del arreglo src al arreglo buffer. 
-   - buffer es el arreglo donde se copiarán los datos vptr es un void*, es decir un arreglo donde estan los valores. 
-   - ptr_imagen->m_Height*size_row*sizeof(unsigned short), define el tamanio en bytes de la imagen (#filas x #columnas x bytes por pixel). La cámara es de 12 bits por pixel, pero debido a que en C++ no hay un tipo de dato de 12 bits se utilizar unsigned short que tiene 16 bits. El resto de bits contendrá ceros.
+/*
+La funcion mencpy(buffer,src, size) copia los valores que caben dentro de size del arreglo src al arreglo buffer. 
+buffer es el arreglo donde se copiarán los datos. 
+vptr es un void*, es decir un arreglo donde estan los valores. 
+ptr_imagen->m_Height*size_row*sizeof(unsigned short), define el tamanio en bytes de la imagen (#filas x #columnas x bytes por pixel). La cámara es de 12 bits por pixel, pero debido a que en C++ no hay un tipo de dato de 12 bits se utilizar unsigned short que tiene 16 bits. El resto de bits contendrá ceros.
+*/
 ```
 
 ### **Guardado de la imagen**
